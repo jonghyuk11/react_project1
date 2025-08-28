@@ -1,4 +1,5 @@
 import React, { Component } from 'react'
+import BoxClass from './component/BoxClass';
 
 //rcc + tab
 export default class AppClass extends Component {
@@ -15,6 +16,7 @@ export default class AppClass extends Component {
             num : 1,
             value : 0
         }
+        console.log("constructor")
     }
 
     // 함수를 만들 때 const를 붙이지 않는다.
@@ -24,14 +26,25 @@ export default class AppClass extends Component {
             counter2: this.state.counter2 + 1,
             value: this.state.value + 1
         })
+        console.log("increase function", this.state)
+    }
+
+    componentDidMount(){
+        console.log("componentDidMount")
+    }
+
+    componentDidUpdate() {
+        console.log("componentDidUpdate", this.state)
     }
     
-  render() {    
+  render() {
+    console.log("render")
     return (
       <>
       <div className="container">
         <p>state변수 : {this.state.counter2}</p>
         <button className='btn btn-primary' onClick={this.increase}>전송</button>
+        {this.state.counter2 < 3 && <BoxClass num={this.state.value} /> }
       </div>
      </>
     )
